@@ -1,0 +1,19 @@
+[project]
+name = "ticket-booking-api"
+version = "0.1.0"
+description = "REST API for the Event Ticket Booking System kata"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+filterwarnings = [
+    # SQLite stores NUMERIC as floating point; prices are rounded to 2 places on the way out.
+    "ignore:Dialect sqlite.*does \\*not\\* support Decimal objects natively",
+]
+
+[tool.coverage.run]
+source = ["app"]
+# SQLAlchemy async runs ORM code inside greenlets; without this those lines look unexecuted.
+concurrency = ["greenlet", "thread"]

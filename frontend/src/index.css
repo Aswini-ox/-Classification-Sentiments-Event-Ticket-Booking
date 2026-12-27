@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+
+/* Design tokens. The ticket is the one bold element; everything else stays quiet. */
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #eef0f4;
+  --color-ink: #1c1f3a;
+  --color-ink-soft: #5b5f7a;
+  --color-line: #d5d8e2;
+  --color-stock: #ffffff;
+  --color-danger: #b42318;
+  --color-ok: #1f7a4d;
+
+  /* One stub colour per event category. */
+  --color-concert: #b0177f;
+  --color-conference: #0e7c86;
+  --color-sports: #c77d0a;
+  --color-theatre: #5a3fc8;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* The one orchestrated moment: a cancelled booking gets stamped. */
+@keyframes stamp-in {
+  from { opacity: 0; transform: scale(1.6) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+.stamp { animation: stamp-in 260ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
+@media (prefers-reduced-motion: reduce) {
+  .stamp { animation: none; }
+}

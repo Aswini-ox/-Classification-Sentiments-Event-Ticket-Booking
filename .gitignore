@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+
+# Local data and secrets
+*.db
+*.db-journal
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Submission bundle
+*.bundle
+
+# Environment variants and generated ML artifacts
+.env.*
+!.env.example
+*.pkl
+*.joblib
+
+# Test coverage reports
+coverage/
+**/coverage/
